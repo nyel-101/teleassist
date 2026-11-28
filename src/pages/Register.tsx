@@ -1,0 +1,10 @@
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { RadioTower } from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
+export default function Register() {
+  const { register } = useAuth(); const navigate = useNavigate();
+  const [fullName,setFullName]=useState(""); const [email,setEmail]=useState(""); const [phone,setPhone]=useState(""); const [password,setPassword]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
+  async function submit(e: FormEvent) { e.preventDefault(); setError(""); setBusy(true); try { await register({fullName,email,phone,password}); navigate("/"); } catch(err:any) { setError(err.message || "Unable to create account."); } finally { setBusy(false); } }
+  return <div className="auth-page"><div className="auth-brand"><div className="brand-icon"><RadioTower size={25}/></div><b>TELEASSIST</b></div><div className="auth-card"><div className="auth-kicker">CUSTOMER REGISTRATION</div><h1>Create your account</h1><p className="muted">Register to submit and monitor telecommunications concerns.</p>{error && <div className="alert error">{error}</div>}<form onSubmit={submit}><label>Full name</label><input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/><label>Email address</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label>Contact number</label><input required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="09XX XXX XXXX"/><label>Password</label><input type="password" minLength={6} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/><button className="primary-button full" disabled={busy}>{busy ? "Creating account..." : "Create account"}</button></form><div className="auth-foot">Already registered? <Link to="/login">Sign in</Link></div><div className="auth-security">Public registration creates a customer account.</div></div></div>;
+}

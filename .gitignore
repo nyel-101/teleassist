@@ -1,0 +1,5 @@
+﻿node_modules/
+teleassist-backend/node_modules/
+.env
+teleassist-backend/.env
+dist/
