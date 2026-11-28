@@ -1,4 +1,4 @@
-# TELEASSIST — React + Firebase
+# TELEASSIST — React + Mysql
 
 A service issue reporting and ticket tracking starter based on the supplied Vallador Lab 3 document.
 
